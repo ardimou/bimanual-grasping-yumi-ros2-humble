@@ -1,0 +1,10 @@
+sensor_msgs/JointState start_state
+grasp_planner_msgs/Push push
+---
+uint8 result
+trajectory_msgs/JointTrajectory traj
+#
+uint8 RESULT_OK=0 
+uint8 RESULT_NOT_FOUND=1
+uint8 RESULT_ERROR=2
+

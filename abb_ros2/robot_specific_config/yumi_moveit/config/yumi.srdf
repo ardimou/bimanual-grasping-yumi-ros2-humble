@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--This does not replace URDF, and is not an extension of URDF.
+    This is a format for representing semantic information about the robot structure.
+    A URDF file must exist for this robot as well, where the joints and the links that are referenced are defined
+-->
+<robot name="yumi">
+    <!--GROUPS: Representation of a set of joints and links. This can be useful for specifying DOF to plan for, defining arms, end effectors, etc-->
+    <!--LINKS: When a link is specified, the parent joint of that link (if it exists) is automatically included-->
+    <!--JOINTS: When a joint is specified, the child link of that joint (which will always exist) is automatically included-->
+    <!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included. This means that joints along the chain and the parent joint of the base link are included in the group-->
+    <!--SUBGROUPS: Groups can also be formed by referencing to already defined group names-->
+    <group name="left_arm_controller">
+        <chain base_link="yumi_body" tip_link="yumi_link_7_l"/>
+    </group>
+    <group name="right_arm_controller">
+        <chain base_link="yumi_body" tip_link="yumi_link_7_r"/>
+    </group>
+    
+    <group name="left_gripper">
+        <link name="gripper_l_base"/>
+        <link name="gripper_l_finger_r"/>
+        <link name="gripper_l_finger_l"/>
+    </group>
+    <group name="right_gripper">
+        <link name="gripper_r_base"/>
+        <link name="gripper_r_finger_r"/>
+        <link name="gripper_r_finger_l"/>
+    </group>
+    <!--GROUP STATES: Purpose: Define a named state for a particular group, in terms of joint values. This is useful to define states like 'folded arms'-->
+    <group_state name="home_l" group="left_arm_controller">
+        <joint name="robl_joint_1" value="0"/>
+        <joint name="robl_joint_2" value="-2.27"/>
+        <joint name="robl_joint_3" value="2.36"/>
+        <joint name="robl_joint_4" value="0.52"/>
+        <joint name="robl_joint_5" value="0"/>
+        <joint name="robl_joint_6" value="0.7"/>
+        <joint name="robl_joint_7" value="0"/>
+    </group_state>
+    <group_state name="home_r" group="right_arm_controller">
+        <joint name="robr_joint_1" value="0"/>
+        <joint name="robr_joint_2" value="-2.27"/>
+        <joint name="robr_joint_3" value="-2.36"/>
+        <joint name="robr_joint_4" value="0.52"/>
+        <joint name="robr_joint_5" value="0"/>
+        <joint name="robr_joint_6" value="0.7"/>
+        <joint name="robr_joint_7" value="0"/>
+    </group_state>
+    <!--END EFFECTOR: Purpose: Represent information about an end effector.-->
+    <end_effector name="left_ee" parent_link="yumi_link_7_l" group="left_gripper" parent_group="left_arm_controller"/>
+    <end_effector name="right_ee" parent_link="yumi_link_7_r" group="right_gripper" parent_group="right_arm_controller"/>
+    <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
+    
+    <disable_collisions link1="gripper_l_base" link2="gripper_l_finger_l" reason="Adjacent"/>
+    <disable_collisions link1="gripper_l_base" link2="gripper_l_finger_r" reason="Adjacent"/>
+    <disable_collisions link1="gripper_l_base" link2="yumi_link_7_l" reason="Adjacent"/>
+    <disable_collisions link1="gripper_r_base" link2="gripper_r_finger_l" reason="Adjacent"/>
+    <disable_collisions link1="gripper_r_base" link2="gripper_r_finger_r" reason="Adjacent"/>
+    <disable_collisions link1="gripper_r_base" link2="yumi_link_7_r" reason="Adjacent"/>
+    <disable_collisions link1="gripper_l_finger_l" link2="gripper_l_finger_r" reason="Default"/>
+    <disable_collisions link1="gripper_r_finger_r" link2="gripper_r_finger_l" reason="Default"/>
+    <disable_collisions link1="table" link2="yumi_body" reason="Adjacent"/>
+    <disable_collisions link1="yumi_body" link2="yumi_link_1_l" reason="Adjacent"/>
+    <disable_collisions link1="yumi_body" link2="yumi_link_1_r" reason="Adjacent"/>
+    <disable_collisions link1="yumi_link_1_l" link2="yumi_link_2_l" reason="Adjacent"/>
+    <disable_collisions link1="yumi_body" link2="camera_support1" reason="Adjacent"/>
+    <disable_collisions link1="camera_support1" link2="camera_support2" reason="Adjacent"/>
+    <disable_collisions link1="yumi_link_1_r" link2="yumi_link_2_r" reason="Adjacent"/>
+    <disable_collisions link1="yumi_link_2_l" link2="yumi_link_3_l" reason="Adjacent"/>
+    <disable_collisions link1="yumi_link_2_r" link2="yumi_link_3_r" reason="Adjacent"/>
+    <disable_collisions link1="yumi_link_3_l" link2="yumi_link_4_l" reason="Adjacent"/>
+    <disable_collisions link1="yumi_link_3_r" link2="yumi_link_4_r" reason="Adjacent"/>
+    <disable_collisions link1="yumi_link_4_l" link2="yumi_link_5_l" reason="Adjacent"/>
+    <disable_collisions link1="yumi_link_4_r" link2="yumi_link_5_r" reason="Adjacent"/>
+    <disable_collisions link1="yumi_link_5_l" link2="yumi_link_6_l" reason="Adjacent"/>
+    <disable_collisions link1="yumi_link_5_r" link2="yumi_link_6_r" reason="Adjacent"/>
+    <disable_collisions link1="yumi_link_6_l" link2="yumi_link_7_l" reason="Adjacent"/>
+    <disable_collisions link1="yumi_link_6_r" link2="yumi_link_7_r" reason="Adjacent"/>
+    <disable_collisions link1="yumi_link_7_r" link2="gripper_r_finger_r" reason="Adjacent"/>
+
+     <group name="yumi_dual_arm">
+        <group name="left_arm_controller" />
+        <group name="right_arm_controller" />
+    </group>
+</robot>

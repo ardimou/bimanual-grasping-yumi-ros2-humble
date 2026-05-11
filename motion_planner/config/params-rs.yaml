@@ -1,0 +1,14 @@
+/masked_point_cloud:
+  ros__parameters:    
+    rgb_topic: /camera/camera/color/image_raw
+    depth_topic: /camera/camera/aligned_depth_to_color/image_raw
+    camera_info_topic: /camera/camera/color/camera_info
+    camera_frame: rs_color_optical_frame
+#    rgb_image_transport: compressed
+#    depth_image_transport: compressedDepth
+    cutoff_volume: [0.0, 0.8, -0.6, 0.6, -0.02, 0.35]
+
+
+
+    
+    

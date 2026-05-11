@@ -1,0 +1,6 @@
+sensor_msgs/Image rgb
+sensor_msgs/Image depth
+sensor_msgs/Image mask
+sensor_msgs/CameraInfo camera_info
+---
+grasp_planner_msgs/Grasp[] grasps   # indicate successful run of triggered service

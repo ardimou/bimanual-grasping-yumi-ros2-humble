@@ -1,0 +1,117 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 250  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    left_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    
+    right_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    
+    left_forward_controller:  
+      type: forward_command_controller/ForwardCommandController
+    
+    right_forward_controller:  
+      type: forward_command_controller/ForwardCommandController
+    
+    full_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+      
+left_arm_controller:
+  ros__parameters:
+    joints:
+      - robl_joint_1
+      - robl_joint_2
+      - robl_joint_3
+      - robl_joint_4
+      - robl_joint_5
+      - robl_joint_6
+      - robl_joint_7
+    command_interfaces:
+      - position
+      - velocity
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true
+    state_publish_rate: 100.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+
+right_arm_controller:
+  ros__parameters:
+    joints:
+      - robr_joint_1
+      - robr_joint_2
+      - robr_joint_3
+      - robr_joint_4
+      - robr_joint_5
+      - robr_joint_6
+      - robr_joint_7
+    command_interfaces:
+      - position
+      - velocity
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true
+    state_publish_rate: 100.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+
+full_arm_controller: 
+  ros__parameters:
+    joints:
+      - robl_joint_1
+      - robl_joint_2
+      - robl_joint_3
+      - robl_joint_4
+      - robl_joint_5
+      - robl_joint_6
+      - robl_joint_7
+      - robr_joint_1
+      - robr_joint_2
+      - robr_joint_3
+      - robr_joint_4
+      - robr_joint_5
+      - robr_joint_6
+      - robr_joint_7
+    command_interfaces:
+      - position
+      - velocity
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true
+    state_publish_rate: 100.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+
+left_forward_controller:
+  ros__parameters:
+    joints:
+      - robl_joint_1
+      - robl_joint_2
+      - robl_joint_3
+      - robl_joint_4
+      - robl_joint_5
+      - robl_joint_6
+      - robl_joint_7
+    interface_name: position
+
+right_forward_controller:
+  ros__parameters:
+    joints:
+      - robr_joint_1
+      - robr_joint_2
+      - robr_joint_3
+      - robr_joint_4
+      - robr_joint_5
+      - robr_joint_6
+      - robr_joint_7
+    interface_name: position
+    
+

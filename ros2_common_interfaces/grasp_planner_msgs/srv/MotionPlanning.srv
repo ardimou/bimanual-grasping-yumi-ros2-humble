@@ -1,0 +1,18 @@
+uint8 GRASP_WITH_PLATE=0
+uint8 GRASP_WITH_TACTILE=1
+#
+sensor_msgs/JointState start_state
+float64[] left_arm_js
+float64[] right_arm_js
+uint8 left_arm_ee 0
+uint8 right_arm_ee 0
+---
+uint8 result
+trajectory_msgs/JointTrajectory traj
+uint8 left_arm_ee 0
+uint8 right_arm_ee 0
+#
+uint8 RESULT_OK=0 
+uint8 RESULT_NOT_FOUND=1
+uint8 RESULT_ERROR=2
+

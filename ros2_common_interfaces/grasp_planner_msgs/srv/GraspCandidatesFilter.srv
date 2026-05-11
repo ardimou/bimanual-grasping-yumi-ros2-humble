@@ -1,0 +1,16 @@
+uint8 GRASP_WITH_PLATE=0
+uint8 GRASP_WITH_TACTILE=1
+#
+uint8 left_arm_ee 0
+uint8 right_arm_ee 0
+grasp_planner_msgs/Grasp[] grasps
+---
+uint8 result
+grasp_planner_msgs/FilteredGrasp[] grasps
+uint8 left_arm_ee 0
+uint8 right_arm_ee 0
+#
+uint8 RESULT_OK=0 
+uint8 RESULT_NOT_FOUND=1
+uint8 RESULT_ERROR=2
+

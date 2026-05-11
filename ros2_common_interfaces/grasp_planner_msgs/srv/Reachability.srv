@@ -1,0 +1,3 @@
+---
+geometry_msgs/Point[] left_arm_reach
+geometry_msgs/Point[] right_arm_reach

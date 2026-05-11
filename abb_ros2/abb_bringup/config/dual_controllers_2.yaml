@@ -1,0 +1,58 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 250  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+      publish_rate: 500.
+
+    left_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    
+    right_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+left_arm_controller:
+  ros__parameters:
+    joints:
+      - robl_joint_1
+      - robl_joint_2
+      - robl_joint_3
+      - robl_joint_4
+      - robl_joint_5
+      - robl_joint_6
+      - robl_joint_7
+    command_interfaces:
+      - position
+      - velocity
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true
+    gains:
+      robl_joint_1: {p: 1.0,  d: 0., i: 0.00, i_clamp: 0.1}
+      robl_joint_2: {p: 1.0,  d: 0., i: 0.00, i_clamp: 0.1}
+      robl_joint_3: {p: 1.0,  d: 0., i: 0.00, i_clamp: 0.1}
+      robl_joint_4: {p: 1.0,  d: 0., i: 0.00, i_clamp: 0.1}
+      robl_joint_5: {p: 1.0,  d: 0., i: 0.00, i_clamp: 0.1}
+      robl_joint_6: {p: 1.0,  d: 0., i: 0.00, i_clamp: 0.1}
+      robl_joint_7: {p: 1.0,  d: 0., i: 0.00, i_clamp: 0.1}
+
+right_arm_controller:
+  ros__parameters:
+    joints:
+      - robr_joint_1
+      - robr_joint_2
+      - robr_joint_3
+      - robr_joint_4
+      - robr_joint_5
+      - robr_joint_6
+      - robr_joint_7
+    command_interfaces:
+      - position
+      - velocity
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true
+

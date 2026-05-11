@@ -1,0 +1,9 @@
+geometry_msgs/Pose absolute_pose
+geometry_msgs/Pose relative_pose
+---
+geometry_msgs/Pose absolute_pose
+geometry_msgs/Pose relative_pose
+---
+geometry_msgs/Pose inter_absolute_pose
+geometry_msgs/Pose inter_relative_pose
+

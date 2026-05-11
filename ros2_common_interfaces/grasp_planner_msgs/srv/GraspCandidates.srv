@@ -1,0 +1,13 @@
+uint8 ALGORITHM_GRASPNET=0
+uint8 ALGORITHM_BOX=1
+
+uint8 algorithm 0
+---
+uint8 result
+grasp_planner_msgs/Grasp[] grasps
+grasp_planner_msgs/Box3D[] boxes
+#
+uint8 RESULT_OK=0 
+uint8 RESULT_NOT_FOUND=1
+uint8 RESULT_ERROR=2
+

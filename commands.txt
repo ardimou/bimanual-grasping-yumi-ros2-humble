@@ -1,0 +1,10 @@
+ros2 launch abb_bringup abb_rws_client.launch.py robot_ip:=192.168.125.1
+ros2 service call /rws_client/set_motors_on abb_robot_msgs/srv/TriggerWithResultCode 
+ros2 service call /rws_client/pp_to_main abb_robot_msgs/srv/TriggerWithResultCode 
+ros2 service call /rws_client/start_rapid abb_robot_msgs/srv/TriggerWithResultCode 
+ros2 service call /rws_client/start_egm_joint abb_robot_msgs/srv/TriggerWithResultCode 
+
+ros2 launch abb_bringup abb_control.launch.py description_package:=yumi_description description_file:=yumi.xacro launch_rviz:=false moveit_config_package:=yumi_moveit use_fake_hardware:=false rws_ip:=192.168.125.1 configure_via_rws:=false
+
+ros2 launch abb_bringup abb_moveit.launch.py robot_xacro_file:=yumi.xacro support_package:=yumi_description moveit_config_package:=yumi_moveit moveit_config_file:=yumi.srdf
+

@@ -1,0 +1,6 @@
+# GetBoltPose.srv
+
+# No request fields (we just trigger detection)
+---
+geometry_msgs/Pose pose  # The detected pose
+bool success             # True if detection succeeded

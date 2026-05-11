@@ -1,0 +1,19 @@
+# Default initial positions for yumi's ros2_control fake system
+
+initial_positions:
+  gripper_l_joint: 0.0
+  gripper_r_joint: 0.0
+  yumi_robl_joint_1: -1.41
+  yumi_robl_joint_2: -2.1
+  yumi_robl_joint_3: 0.30
+  yumi_robl_joint_4: 0.0
+  yumi_robl_joint_5: 0.0
+  yumi_robl_joint_6: 0.0
+  yumi_robl_joint_7: 0.71
+  yumi_robr_joint_1: 1.41
+  yumi_robr_joint_2: -2.1
+  yumi_robr_joint_3: 0.30
+  yumi_robr_joint_4: 0.0
+  yumi_robr_joint_5: 0.0
+  yumi_robr_joint_6: 0.0
+  yumi_robr_joint_7: -0.71

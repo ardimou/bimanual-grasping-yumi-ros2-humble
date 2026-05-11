@@ -1,0 +1,58 @@
+# MoveIt uses this configuration for controller management
+
+trajectory_execution:
+  allowed_execution_duration_scaling: 4.0
+  allowed_goal_duration_margin: 0.5
+  allowed_start_tolerance: 0.01
+  trajectory_duration_monitoring: true
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+
+moveit_simple_controller_manager:
+  controller_names:
+    - left_arm_controller
+    - right_arm_controller
+    - full_arm_controller
+
+  left_arm_controller:
+    type: FollowJointTrajectory
+    joints:
+      - robl_joint_1
+      - robl_joint_2
+      - robl_joint_3
+      - robl_joint_4
+      - robl_joint_5
+      - robl_joint_6
+      - robl_joint_7
+    action_ns: follow_joint_trajectory
+    default: true
+  right_arm_controller:
+    type: FollowJointTrajectory
+    joints:
+      - robr_joint_1
+      - robr_joint_2
+      - robr_joint_3
+      - robr_joint_4
+      - robr_joint_5
+      - robr_joint_6
+      - robr_joint_7
+    action_ns: follow_joint_trajectory
+    default: true
+  full_arm_controller:
+    type: FollowJointTrajectory
+    joints:
+      - robl_joint_1
+      - robl_joint_2
+      - robl_joint_3
+      - robl_joint_4
+      - robl_joint_5
+      - robl_joint_6
+      - robl_joint_7
+      - robr_joint_1
+      - robr_joint_2
+      - robr_joint_3
+      - robr_joint_4
+      - robr_joint_5
+      - robr_joint_6
+      - robr_joint_7
+    action_ns: follow_joint_trajectory
+    default: true

@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: yumi_description
+    relative_path: urdf/yumi.urdf
+  srdf:
+    relative_path: config/yumi.srdf
+  package_settings:
+    author_name: argdi
+    author_email: ardimou@iti.gr
+    generated_timestamp: 1750242880
