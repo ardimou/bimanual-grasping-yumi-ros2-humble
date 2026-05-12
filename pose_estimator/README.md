@@ -1,4 +1,4 @@
-## Bolt Pose Estimation (ROS2 PKG)
+##Pose Estimation (ROS2 PKG)
 ### Overview
 
 Pose Estimation is a ROS2 Python package that detects an object that our detector is trained to recognize (tested with lettuces) in RGB images and estimates its 3D pose using synchronized RGB, depth, and camera intrinsic data.
