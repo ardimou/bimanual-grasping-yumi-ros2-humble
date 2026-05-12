@@ -1,7 +1,7 @@
 ## Bolt Pose Estimation (ROS2 PKG)
 ### Overview
 
-Bolt Pose Estimation is a ROS2 Python package that detects a bolt in RGB images and estimates its 3D pose using synchronized RGB, depth, and camera intrinsic data.
+Pose Estimation is a ROS2 Python package that detects an object that our detector is trained to recognize (tested with lettuces) in RGB images and estimates its 3D pose using synchronized RGB, depth, and camera intrinsic data.
 The detection is powered by YOLOv8, and depth fusion is used to compute a precise 3D position and orientation.
 
 The node publishes the final estimated pose as a standard ROS2 geometry_msgs/Pose message.
@@ -38,38 +38,5 @@ Trigger bolt detection
 ros2 service call /bolt_task_planner/trigger_execution/enable "{}"
 ```
 
-### Docker Usage
-
-The package includes a ready-to-use Docker development environment.
-
-1. Build the Docker image
-
-```
-docker compose build
-```
-
-2. Start the container (detached mode)
-```
-docker compose up -d
-```
-
-This automatically:
-- Launches ROS2
-- Builds the workspace (colcon build)
-- Runs the pose_estimator node
-- Logs will appear in your terminal.
-
-3. Attach to the running container (optional)
-
-If you want an interactive shell:
-
-```
-docker exec -it bpe_dev bash
-```
-
-3. Trigger bolt detection from host
-```
-ros2 service call /bolt_task_planner/trigger_execution/enable "{}"
-```
 
 
